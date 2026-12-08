@@ -11,11 +11,7 @@
 /* TITLE FONT: Lowres Pixel by IbraCreative (personal-use licence).
    Keep fonts/LowresPixel-Regular.otf next to this page. Falls back to Tiny5 if missing. */
 @font-face{font-family:"Lowres Pixel";src:url("fonts/LowresPixel-Regular.otf") format("opentype");font-display:swap}
-/* VOICE: calm, minimal, a little nerdy
-   IDEA: one retro browser window floating on a quiet page
-   PICTURE: black-and-white window with a hard pixel shadow
-   COLOUR and TYPE: black #000 on white, light grey ground; Tiny5 (Minecraft-like pixels) for titles, Inter for reading
-   LAYOUT: single centred window, tabs in the window's menu bar; full width on phones */
+
 :root{color-scheme:light;--bg:#f1f1f1;--ink:#000;--mute:#000;--line:#000;--paper:#fff;--soft:#f6f6f6}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg) radial-gradient(#cfcfcf 1px,transparent 1px) 0 0/18px 18px;color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -49,12 +45,15 @@ p{max-width:66ch}
 .card:hover,.card:focus-visible{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--line)}
 .card .bar{padding:5px 10px;font-size:14px}
 .card .ph,.card .pic{border-width:0 0 2px}
+.card .cov{position:relative}
+/* green corner tag on projects still in progress */
+.card .live{position:absolute;top:8px;right:8px;font:13px "Lowres Pixel",Tiny5,Silkscreen,monospace;background:#2e9e4f;color:#fff;padding:2px 8px;border:1.5px solid var(--line);box-shadow:2px 2px 0 var(--line)}
 .card .cb{padding:14px;flex:1;display:flex;flex-direction:column;gap:6px}
 .card p{margin:0;font-size:15px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0;padding:0;list-style:none}
 .tags li{font:13px "Lowres Pixel",Tiny5,Silkscreen,monospace;padding:1px 8px;border:1.5px solid var(--line)}
 .date{font:14px "Lowres Pixel",Tiny5,Silkscreen,monospace;color:var(--mute);white-space:nowrap}
-/* image placeholders: replace these with your own pictures */
+/* image placeholders: replace these with own pictures */
 .ph{aspect-ratio:var(--r,4/3);background:repeating-linear-gradient(45deg,#fff 0 9px,#efefef 9px 18px);border:2px dashed var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:12px;font:15px "Lowres Pixel",Tiny5,Silkscreen,monospace}
 .ph svg{width:36px;height:36px}
 .ph small{font:12px/1.35 Inter,sans-serif;color:var(--mute);max-width:28ch}
@@ -119,10 +118,10 @@ const ME = {
   intro: "I am a final year Computer Science student at the University of Edinburgh looking to pursue a career in robotics. I am particularly interested in biomimetics, robots which mimic biological systems to solve engineering challenges. I am currently working on a biomimetic tendon-driven hand controlled using computer vision and building on the walking quadruped open source project sesame individually. As part of a team, I am also working on a competition robot for HumanEd's Unibots UK team as a Hardware Lead, and a biomimetic hand as part of the HumanEd Society. I am planning on doing a Master's or PhD in robotics after my undergraduate degree, and am looking for internship opportunities to gain experience in the field.",
 };
 
-/* One entry per project. Add or remove entries freely. */
+/* One entry per project */
 const PROJECTS = [
  {id:"hand", title:"Computer Vision Controlled Biomimetic Hand", date:"Sept 2026 – present", kind:"Undergraduate dissertation", status:"In progress",
-  tags:["ROS 2","MuJoCo","Computer Vision"],
+  tags:["ROS 2","Design","Computer Vision"],
   summary:"A tendon-driven hand built from laser-scanned bone models, controlled by fusing two RGB-D camera views into 3D fingertip positions.",
   cover:{src:"images/hand_cover.jpg",pos:"50% 60%"}, gallery:[],
   problem:"Vision-based hand teleoperation struggles when fingers hide each other or depth is misjudged. My dissertation asks how much a second camera viewpoint and biomimetic design improves how accurately a robotic hand can copy a human's gestures.", built:"The hand is built from laser-scanned human bone models, with added brackets and attachment points and tendons routed through the fingers to mimic how forearm muscles drive a real hand. I have a ROS 2 (Jazzy) simulation running with fake computer-vision input, and am now making TPU muscles. Next comes the dual RGB-D camera system, fusing front and overhead views into 3D fingertip positions, retargeted to the hand with inverse kinematics and validated in MuJoCo.", learned:"In progress. So far, I have really enjoyed doing research for my dissertation, and I feel I have gotten better at reading academic papers through this. Next, I will work on  learning more about computer vision, and start comparing single-camera and dual-camera accuracy."},
@@ -146,6 +145,11 @@ const PROJECTS = [
   summary:"A single-actuator, tendon-driven prosthetic hand controlled by forearm muscle (EMG) signals. Mainly focused on building and designing the fingers in Fusion.",
   cover:{src:"images/HumanEd%20Fingers.jpeg",pos:"50% 75%"}, gallery:[],
   problem:"The HumanEd Society is building an affordable biomimetic prosthetic hand: a single actuator drives all the fingers through tendons, controlled by the user's forearm muscle (EMG) signals.", built:"I designed and finished the fingers in Fusion. I also built ROS 2 (Jazzy) Python nodes for the hand's control, with EMG signal filtering, threshold control with hysteresis, a URDF model and an RViz simulation, currently driven by fake EMG input.", learned:"In progress. Next: connecting real EMG signals to the simulation and the finished fingers."},
+ {id:"virtual-pet", title:"Virtual Pet", date:"Dec 2026 – present", kind:"Personal project", status:"In progress",
+  tags:["Coming soon"],
+  summary:"A virtual pet project. More details coming soon.",
+  cover:"", gallery:[],
+  problem:"Details coming soon.", built:"Details coming soon.", learned:"In progress."},
   {id:"particle-filter", title:"Particle Filter", date:"February 2026", kind:"Coursework, Introduction to Mobile Robotics",
   tags:["ROS 2","Python", "RViz"],
   summary:"Monte Carlo localisation for a simulated robot: a cloud of pose guesses, weighted against laser scans and resampled, that homes in on where the robot really is.",
@@ -194,11 +198,11 @@ const img=(im,label,ratio="4/3",where="",mode="crop")=>{
  const src=typeof im==="object"&&im?im.src:im,pos=typeof im==="object"&&im&&im.pos;
  return src
  ?`<img class="pic in${mode==="crop"?"":" "+mode}" style="--r:${ratio}${pos?`;--pos:${pos}`:""}" src="${src}" alt="${label}" loading="lazy"${mode==="fit"?` onload="this.style.flexGrow=this.naturalWidth/this.naturalHeight"`:""}>`
- :`<div class="ph" style="--r:${ratio}">${ICON.cam}ADD IMAGE: ${label}<small>${where}</small></div>`};
+ :`<div class="ph" style="--r:${ratio}">${ICON.cam}IMAGE COMING SOON</div>`};
 const todo=(val,hint)=>val?`<p>${val}</p>`:`<p class="todo">${hint}</p>`;
 const tags=t=>`<ul class="tags">${t.map(x=>`<li>${x}</li>`).join('')}</ul>`;
 const card=(p,i)=>`<a class="card out" href="#p-${p.id}"><div class="bar"><b>${p.title}</b></div>
- ${img(p.cover,"cover photo","16/10",`PROJECTS[${i}].cover`)}
+ <div class="cov">${img(p.cover,"cover photo","16/10",`PROJECTS[${i}].cover`)}${p.status==="In progress"?'<span class="live">In progress</span>':''}</div>
  <div class="cb"><span class="date">${p.date}${p.status?` · ${p.status}`:''}</span><p>${p.summary}</p>${tags(p.tags)}</div></a>`;
 
 const VIEW={
@@ -210,7 +214,7 @@ const VIEW={
    <div class="tool"><a class="btn out" href="#projects">See my projects →</a><a class="btn out" href="#cv">Read my CV</a></div>
   </div></div>
   <h2>Featured projects</h2><div class="grid">${PROJECTS.slice(0,3).map(card).join('')}</div>`,
- projects:()=>`<h1>Projects</h1><p>Robots, hands and the software that drives them.</p>
+ projects:()=>`<h1>Projects</h1><p>Here's what I have been working on:</p>
   <div class="grid">${PROJECTS.map(card).join('')}</div>`,
  contact:()=>`<h1>Say hello</h1><p class="lede">I'm happy to talk about robotics, biomimetics, or any post graduate or internship opportunities.</p>
   <dl class="sk"><dt>Email</dt><dd><a href="mailto:${ME.email}">${ME.email}</a></dd>
