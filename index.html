@@ -213,7 +213,7 @@ const VIEW={
    
    <div class="tool"><a class="btn out" href="#projects">See my projects →</a><a class="btn out" href="#cv">Read my CV</a></div>
   </div></div>
-  <h2>Featured projects</h2><div class="grid">${PROJECTS.slice(0,3).map(card).join('')}</div>`,
+  <h2>Featured projects</h2><div class="grid">${["hand","quadruped","virtual-pet"].map(id=>{const i=PROJECTS.findIndex(p=>p.id===id);return card(PROJECTS[i],i)}).join('')}</div>`,
  projects:()=>`<h1>Projects</h1><p>Here's what I have been working on:</p>
   <div class="grid">${PROJECTS.map(card).join('')}</div>`,
  contact:()=>`<h1>Say hello</h1><p class="lede">I'm happy to talk about robotics, biomimetics, or any post graduate or internship opportunities.</p>
